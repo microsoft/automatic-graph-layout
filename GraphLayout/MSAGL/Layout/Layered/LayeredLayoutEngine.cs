@@ -1328,9 +1328,9 @@ namespace Microsoft.Msagl.Layout.Layered {
         /// to go through with it, or try a different layout method (e.g. if the aspect ratio is too wacky)
         /// </summary>
         /// <returns>the width and height in X and Y respectively</returns>
-        internal Point CalculateApproximateDimensions() {
+        internal Point CalculateApproximateDimensions(CancelToken cancelToken) {
             CreateGluedDagSkeletonForLayering();
-            var ns = new NetworkSimplexForGeneralGraph(GluedDagSkeletonForLayering, null);
+            var ns = new NetworkSimplexForGeneralGraph(GluedDagSkeletonForLayering, cancelToken);
 
             // layers[0] is the layer of the first node, layers[1]: layer of second node, etc...
             int[] layers = ns.GetLayers();

@@ -41,7 +41,18 @@ namespace Microsoft.Msagl.Layout.Layered
         /// <returns>width / height</returns>
         public double EstimateAspectRatio()
         {
-            Point dimensions = this.engine.CalculateApproximateDimensions();
+            return EstimateAspectRatio(null);
+        }
+
+        /// <summary>
+        /// Estimate the aspect ratio without actually doing layout.
+        /// </summary>
+        /// <param name="cancelToken">Token used to cancel the estimation.</param>
+        /// <returns>width / height</returns>
+        public double EstimateAspectRatio(CancelToken cancelToken)
+        {
+            cancelToken?.ThrowIfCanceled();
+            Point dimensions = this.engine.CalculateApproximateDimensions(cancelToken);
             Debug.Assert(dimensions.X > 0, "The estimated width of the layered layout should be greater than 0");
             Debug.Assert(dimensions.Y > 0, "The estimated width of the layered layout should be greater than 0");
             return dimensions.X / dimensions.Y;

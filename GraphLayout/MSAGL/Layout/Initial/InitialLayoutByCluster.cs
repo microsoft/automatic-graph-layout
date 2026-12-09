@@ -503,8 +503,7 @@ namespace Microsoft.Msagl.Layout.Initial {
 
         void LayeredLayout(SugiyamaLayoutSettings layeredSettings, GeometryGraph component) {
             var layeredLayout = new LayeredLayout(component, layeredSettings);
-            layeredLayout.SetCancelToken(this.CancelToken);
-            double aspectRatio = layeredLayout.EstimateAspectRatio();
+            double aspectRatio = layeredLayout.EstimateAspectRatio(this.CancelToken);
             double edgeDensity = (double)component.Edges.Count / component.Nodes.Count;
 
             // if the estimated aspect ratio is not in the range below then we fall back to force directed layout

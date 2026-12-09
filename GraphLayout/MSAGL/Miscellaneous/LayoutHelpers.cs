@@ -240,10 +240,10 @@ namespace Microsoft.Msagl.Miscellaneous {
             }
             else if (mode == EdgeRoutingMode.StraightLine) {
                 var router = new StraightLineEdges(filteredEdgesToRoute, ers.Padding);
-                router.Run();
+                router.Run(cancelToken);
             }
             var elb = new EdgeLabelPlacement(geometryGraph.Nodes, filteredEdgesToRoute);
-            elb.Run();
+            elb.Run(cancelToken);
             geometryGraph.UpdateBoundingBox();
         }
 
